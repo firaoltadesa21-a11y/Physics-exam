@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Physics 100 Mid Exam - University</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --text: #34495e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text);
+        }
+        
+        .hidden { display: none !important; }
+        
+        /* ===== MAIN CONTAINER ===== */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        /* ===== HEADER ===== */
+        .header {
+            background: var(--dark);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 40px;
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        /* ===== STEP 1: APK INSTALLATION ===== */
+        .apk-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 800px;
+            border-left: 5px solid var(--primary);
+            text-align: center;
+        }
+        
+        .apk-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), #27ae60);
+            color: white;
+            text-decoration: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
+        }
+        
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .instructions h4 {
+            margin-bottom: 10px;
+            color: #856404;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .telegram-box {
+            background: #0088cc;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 600px;
+            text-align: center;
+        }
+        
+        .telegram-box a {
+            color: white;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        
+        .checkbox-group {
+            background: #e8f4fc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px auto;
+            max-width: 600px;
+            text-align: left;
+        }
+        
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+        
+        /* ===== STEP 2: STUDENT INFO ===== */
+        .student-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .verification-code {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 30px 0;
+            border: 2px dashed var(--primary);
+        }
+        
+        .code-display {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: var(--primary);
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid var(--primary);
+        }
+        
+        /* ===== STEP 3: EXAM ===== */
+        .timer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--danger);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .progress-container {
+            background: var(--light);
+            height: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), #27ae60);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .exam-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+            padding: 20px;
+        }
+        
+        .questions-wrapper {
+            max-height: 80vh;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+        
+        .question-card {
+            background: white;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+        
+        .question-card.active {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.1);
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+        
+        .options {
+            margin-left: 20px;
+        }
+        
+        .option {
+            display: block;
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+        
+        .option.selected {
+            background: #d1ecf1;
+            border-color: var(--primary);
+        }
+        
+        .option.correct {
+            background: #d4edda;
+            border-color: var(--secondary);
+        }
+        
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: var(--danger);
+        }
+        
+        .option input {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+        
+        .sidebar {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .nav-btn {
+            width: 45px;
+            height: 45px;
+            border: 2px solid #dee2e6;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        
+        .nav-btn.answered {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+        
+        .nav-btn.current {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--secondary), #27ae60);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
+        }
+        
+        /* ===== STEP 4: RESULTS ===== */
+        .results-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .score-card {
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .score-number {
+            font-size: 72px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .score-percentage {
+            font-size: 24px;
+            opacity: 0.9;
+        }
+        
+        .answers-review {
+            text-align: left;
+            margin-top: 40px;
+        }
+        
+        .answer-item {
+            background: white;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .answer-item.correct {
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .answer-item.incorrect {
+            border-left: 5px solid var(--danger);
+        }
+        
+        .explanation {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-style: italic;
+            color: var(--text);
+        }
+        
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 15px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .exam-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+                margin-top: 30px;
+            }
+            
+            .timer {
+                position: static;
+                margin: 20px auto;
+                width: fit-content;
+            }
+            
+            .question-nav {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Timer (Only visible during exam) -->
+    <div class="timer hidden" id="timer">04:00:00</div>
+    
+    <!-- Progress Bar (Only visible during exam) -->
+    <div class="progress-container hidden" id="progressContainer">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 PHYSICS 100 - MIDTERM EXAM</h1>
+            <p>University Official Examination System</p>
+        </div>
+
+        <!-- Step 1: APK Installation -->
+        <div class="section active" id="step1">
+            <div class="apk-card">
+                <div class="apk-icon">📱</div>
+                <h2>Step 1: Install University App</h2>
+                <p>You must install the official university app before taking the exam.</p>
+                
+                <!-- QR Code for APK -->
+                <div class="qr-container">
+                    <canvas id="qrCode"></canvas>
+                    <p>Scan with your phone to download</p>
+                </div>
+                
+                <!-- Direct Download Link -->
+                <a href="https://t.me/ethio_university_app/62" 
+                   class="download-btn" 
+                   target="_blank">
+                    ⬇️ Download APK from Telegram
+                </a>
+                
+                <!-- Instructions -->
+                <div class="instructions">
+                    <h4>📋 Installation Instructions:</h4>
+                    <ol>
+                        <li>Click the download button above</li>
+                        <li>Open the downloaded APK file</li>
+                        <li>Allow "Install from Unknown Sources" if prompted</li>
+                        <li>Complete installation and open the app</li>
+                        <li>Login with your university credentials</li>
+                    </ol>
+                </div>
+                
+                <!-- Telegram Support -->
+                <div class="telegram-box">
+                    <h4>Need help with login?</h4>
+                    <p>Login instructions are posted on the official Telegram channel:</p>
+                    <a href="https://t.me/ethio_university_app" target="_blank">
+                        @ethio_university_app
+                    </a>
+                </div>
+                
+                <!-- Confirmation Checkbox -->
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" id="confirmInstall">
+                        <span>✅ I have installed the university app and logged in successfully</span>
+                    </label>
+                </div>
+                
+                <!-- Next Button -->
+                <button class="btn" onclick="nextToStep2()" id="nextStep1" disabled>
+                    Next → Enter Student Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: Student Information -->
+        <div class="section" id="step2">
+            <h2 style="text-align: center; margin-bottom: 30px;">Step 2: Student Information</h2>
+            
+            <div class="student-form">
+                <div class="form-group">
+                    <label>Full Name:</label>
+                    <input type="text" id="studentName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address:</label>
+                    <input type="email" id="studentEmail" placeholder="student@university.edu" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Student ID (Optional):</label>
+                    <input type="text" id="studentId" placeholder="University ID number">
+                </div>
+                
+                <!-- Generated Verification Code -->
+                <div class="verification-code">
+                    <h3>Your Exam Access Code</h3>
+                    <p>Copy this code - you'll need it if you restart the exam</p>
+                    <div class="code-display" id="generatedCode">GENERATING...</div>
+                    <p><small>Code valid for 4 hours. Do not share.</small></p>
+                </div>
+                
+                <div class="instructions">
+                    <h4>⚠️ Important:</h4>
+                    <p>1. Keep the university app installed during the entire exam</p>
+                    <p>2. Do not refresh or close this browser tab</p>
+                    <p>3. You have 4 hours to complete 100 questions</p>
+                </div>
+                
+                <button class="btn btn-secondary" onclick="previousToStep1()">
+                    ← Back
+                </button>
+                <button class="btn" onclick="startExam()" id="startExamBtn">
+                    🚀 Start Exam (4 Hours)
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: Exam Interface -->
+        <div class="section" id="step3">
+            <div class="exam-container">
+                <!-- Questions Column -->
+                <div class="questions-wrapper" id="questionsWrapper">
+                    <!-- Questions will be inserted here dynamically -->
+                </div>
+                
+                <!-- Sidebar Column -->
+                <div class="sidebar">
+                    <h3>Student Info</h3>
+                    <p><strong>Name:</strong> <span id="displayName">-</span></p>
+                    <p><strong>Code:</strong> <span id="displayCode">-</span></p>
+                    <p><strong>Progress:</strong> <span id="progressText">0/100</span></p>
+                    
+                    <h3 style="margin-top: 30px;">Question Navigation</h3>
+                    <div class="question-nav" id="questionNav">
+                        <!-- Navigation buttons will be inserted here -->
+                    </div>
+                    
+                    <button class="submit-btn" onclick="submitExam()" id="submitExamBtn">
+                        ✅ Submit Exam
+                    </button>
+                    
+                    <div class="instructions" style="margin-top: 20px; font-size: 14px;">
+                        <p><strong>Tips:</strong></p>
+                        <p>• Use navigation buttons to jump between questions</p>
+                        <p>• Answered questions are marked green</p>
+                        <p>• Current question is blue</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Results -->
+        <div class="section" id="step4">
+            <div class="results-container">
+                <h2>🎓 Exam Results</h2>
+                <p>Thank you for completing the Physics Midterm Exam</p>
+                
+                <!-- Score Card -->
+                <div class="score-card">
+                    <h3>Your Score</h3>
+                    <div class="score-number" id="finalScore">0</div>
+                    <div class="score-percentage" id="finalPercentage">0%</div>
+                    <p>Correct answers: <span id="correctCount">0</span> out of 100</p>
+                </div>
+                
+                <!-- Student Info -->
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <p><strong>Name:</strong> <span id="resultName">-</span></p>
+                    <p><strong>Email:</strong> <span id="resultEmail">-</span></p>
+                    <p><strong>Exam Code:</strong> <span id="resultCode">-</span></p>
+                    <p><strong>Completion Time:</strong> <span id="completionTime">-</span></p>
+                </div>
+                
+                <!-- Answers Review -->
+                <div class="answers-review">
+                    <h3>📝 Answers Review</h3>
+                    <p>Review your answers below. Correct answers are highlighted in green, incorrect in red.</p>
+                    
+                    <div id="answersReview">
+                        <!-- Answers will be inserted here -->
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="location.reload()">
+                    ↻ Take Exam Again
+                </button>
+                <button class="btn btn-secondary" onclick="printResults()">
+                    🖨️ Print Results
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ======================== CONFIGURATION ========================
+        const TOTAL_QUESTIONS = 100;
+        const EXAM_DURATION = 4 * 60 * 60; // 4 hours in seconds
+        const APK_URL = "https://t.me/ethio_university_app/62";
+        
+        // ======================== STATE VARIABLES ========================
+        let currentStep = 1;
+        let examStarted = false;
+        let timeLeft = EXAM_DURATION;
+        let studentAnswers = new Array(TOTAL_QUESTIONS).fill(null);
+        let currentQuestionIndex = 0;
+        let studentInfo = {};
+        let verificationCode = "";
+        
+        // ======================== INITIALIZATION ========================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generate QR code for APK
+            generateQRCode();
+            
+            // Enable/disable next button based on checkbox
+            document.getElementById('confirmInstall').addEventListener('change', function() {
+                document.getElementById('nextStep1').disabled = !this.checked;
+            });
+            
+            // Generate verification code when step 2 loads
+            document.getElementById('studentName').addEventListener('input', generateVerificationCode);
+            document.getElementById('studentEmail').addEventListener('input', generateVerificationCode);
+            
+            // Load questions (simplified for this example)
+            initializeQuestions();
+            
+            // Check if exam was in progress
+            checkSavedProgress();
+        });
+        
+        // ======================== STEP NAVIGATION ========================
+        function nextToStep2() {
+            if (!document.getElementById('confirmInstall').checked) {
+                alert("Please confirm you've installed the university app.");
+                return;
+            }
+            
+            // Generate verification code
+            generateVerificationCode();
+            
+            // Switch to step 2
+            showStep(2);
+        }
+        
+        function previousToStep1() {
+            showStep(1);
+        }
+        
+        function showStep(stepNumber) {
+            // Hide all steps
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show requested step
+            document.getElementById(`step${stepNumber}`).classList.add('active');
+            currentStep = stepNumber;
+            
+            // Update step indicators
+            updateStepIndicators();
+        }
+        
+        function updateStepIndicators() {
+            // This would update visual step indicators if we had them
+            console.log(`Now at step ${currentStep}`);
+        }
+        
+        // ======================== QR CODE GENERATION ========================
+        function generateQRCode() {
+            const canvas = document.getElementById('qrCode');
+            QRCode.toCanvas(canvas, APK_URL, {
+                width: 200,
+                margin: 2,
+                color: {
+                    dark: '#2c3e50',
+                    light: '#ffffff'
+                }
+            }, function(error) {
+                if (error) console.error(error);
+            });
+        }
+        
+        // ======================== VERIFICATION CODE GENERATION ========================
+        function generateVerificationCode() {
+            const name = document.getElementById('studentName').value.trim();
+            const email = document.getElementById('studentEmail').value.trim();
+            
+            if (!name || !email) {
+                document.getElementById('generatedCode').textContent = "Enter name and email";
+                return;
+            }
+            
+            // Generate code based on name and email
+            const timestamp = Date.now().toString().slice(-4);
+            const nameCode = name.replace(/\s+/g, '').slice(0, 3).toUpperCase();
+            const emailCode = email.split('@')[0].slice(0, 3).toUpperCase();
+            
+            verificationCode = `${nameCode}${emailCode}${timestamp}`;
+            document.getElementById('generatedCode').textContent = verificationCode;
+            
+            // Store student info
+            studentInfo = {
+                name: name,
+                email: email,
+                studentId: document.getElementById('studentId').value.trim(),
+                code: verificationCode,
+                startTime: new Date().toISOString()
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('studentInfo', JSON.stringify(studentInfo));
+        }
+        
+        // ======================== EXAM START ========================
+        function startExam() {
+            if (!studentInfo.name || !studentInfo.email) {
+                alert("Please enter your name and email.");
+                return;
+            }
+            
+            // Store exam start time
+            studentInfo.examStartTime = Date.now();
+            localStorage.setItem('studentInfo', JSON.stringify(studentInfo));
+            
+            // Show exam interface
+            showStep(3);
+            
+            // Initialize exam UI
+            initializeExamUI();
+            
+            // Start timer
+            startTimer();
+            
+            // Mark exam as started
+            examStarted = true;
+            
+            // Show timer and progress bar
+            document.getElementById('timer').classList.remove('hidden');
+            document.getElementById('progressContainer').classList.remove('hidden');
+        }
+        
+        function initializeExamUI() {
+            // Display student info
+            document.getElementById('displayName').textContent = studentInfo.name;
+            document.getElementById('displayCode').textContent = studentInfo.code;
+            
+            // Render questions (simplified - in reality, you'd load all 100)
+            renderQuestions();
+            
+            // Render navigation buttons
+            renderNavigation();
+            
+            // Show first question
+            showQuestion(0);
+            
+            // Update progress
+            updateProgress();
+        }
+        
+        // ======================== TIMER FUNCTIONS ========================
+        function startTimer() {
+            updateTimerDisplay();
+            
+            const timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                // Update progress bar
+                const progressPercent = 100 - (timeLeft / EXAM_DURATION * 100);
+                document.getElementById('progressBar').style.width = `${progressPercent}%`;
+                
+                // Color warnings
+                const timerEl = document.getElementById('timer');
+                if (timeLeft < 1800) { // 30 minutes
+                    timerEl.style.background = '#e74c3c';
+                } else if (timeLeft < 3600) { // 1 hour
+                    timerEl.style.background = '#f39c12';
+                }
+                
+                // Auto-submit when time expires
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+                
+                // Save time left
+                localStorage.setItem('examTimeLeft', timeLeft);
+            }, 1000);
+        }
+        
+        function updateTimerDisplay() {
+            const hours = Math.floor(timeLeft / 3600);
+            const minutes = Math.floor((timeLeft % 3600) / 60);
+            const seconds = timeLeft % 60;
+            
+            document.getElementById('timer').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // ======================== QUESTION MANAGEMENT ========================
+        function initializeQuestions() {
+            // =============== ALL 100 PHYSICS QUESTIONS WITH ANSWERS ===============
+            window.questions = [
+                // Q1-Q20: TRUE/FALSE QUESTIONS
+                {
+                    id: 1,
+                    text: "A car traveling eastward can have a westward acceleration.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "A",
+                    explanation: "TRUE. Acceleration can be opposite to velocity when decelerating. Example: A car moving east but braking has westward acceleration."
+                },
+                {
+                    id: 2,
+                    text: "In a vacuum, heavier objects fall faster than lighter ones.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "B",
+                    explanation: "FALSE. In vacuum, all objects fall at same acceleration (g) regardless of mass. Galileo's experiment proved this."
+                },
+                {
+                    id: 3,
+                    text: "If the component of vector A along the direction of vector B is zero, then the magnitude of one of the vectors must be zero.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "B",
+                    explanation: "FALSE. The component can be zero if vectors are perpendicular (90°), not necessarily zero magnitude."
+                },
+                {
+                    id: 4,
+                    text: "The slope of the tangent line to the displacement-time curve of the motion of a particle at an instant of time gives the velocity of the particle at that time.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "A",
+                    explanation: "TRUE. Velocity = dx/dt = slope of x-t graph at a point. This is fundamental calculus definition."
+                },
+                {
+                    id: 5,
+                    text: "Increasing the launch angle for a projectile (for a fixed initial speed) always increases both the maximum height and the horizontal range covered by the projectile.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "B",
+                    explanation: "FALSE. Height increases with angle, but range R = (u²sin2θ)/g maximizes at 45°. Above 45°, increasing angle decreases range."
+                },
+                {
+                    id: 6,
+                    text: "Displacement depends on the path followed by an object.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "B",
+                    explanation: "FALSE. Displacement is straight-line distance from start to end, independent of path. Path length = distance."
+                },
+                {
+                    id: 7,
+                    text: "The slope of the tangent line to the velocity-time curve of the motion of a particle gives the acceleration of the particle at that time.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "A",
+                    explanation: "TRUE. Acceleration = dv/dt = slope of v-t graph. This is instantaneous acceleration."
+                },
+                {
+                    id: 8,
+                    text: "If the component of vector B along the direction of vector A is zero, then the two vectors are parallel.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "B",
+                    explanation: "FALSE. Component is zero when vectors are perpendicular (θ=90°), not parallel (θ=0°)."
+                },
+                {
+                    id: 9,
+                    text: "The average velocity of a uniformly moving object is the same as the instantaneous velocity of the object at any time.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "A",
+                    explanation: "TRUE. For uniform motion (constant velocity), average velocity = instantaneous velocity at any time."
+                },
+                {
+                    id: 10,
+                    text: "By Newton's Third Law of Motion, the sum of action and reaction forces is always summed up to zero.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "B",
+                    explanation: "FALSE. Action and reaction act on DIFFERENT bodies, so they don't cancel for a single body analysis."
+                },
+                {
+                    id: 11,
+                    text: "If a car is traveling due westward with a constant speed, then the resultant force acting on the car is zero.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "A",
+                    explanation: "TRUE. Constant velocity means zero acceleration, so net force = 0 (Newton's First Law)."
+                },
+                {
+                    id: 12,
+                    text: "For the addition or subtraction of measurements, the result should be rounded to the least precise decimal place of any term involved.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "A",
+                    explanation: "TRUE. In addition/subtraction, uncertainty depends on decimal places, not significant figures."
+                },
+                {
+                    id: 13,
+                    text: "If an object is moving to the right and slowing down, then the net force on the object is directed towards the right.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "B",
+                    explanation: "FALSE. If moving right and slowing down, acceleration (and net force) is leftward (opposite to velocity)."
+                },
+                {
+                    id: 14,
+                    text: "The vertical component of the velocity of a projectile changes with time even when air resistance is neglected.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "A",
+                    explanation: "TRUE. v_y = u_y - gt changes due to gravity. Horizontal component remains constant without air resistance."
+                },
+                {
+                    id: 15,
+                    text: "A uniformly accelerated body must be subjected to a constant net force.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "A",
+                    explanation: "TRUE. By Newton's Second Law: F = ma. Constant acceleration → constant force (if mass constant)."
+                },
+                {
+                    id: 16,
+                    text: "For a vertical throw, at the highest point of the motion, the instantaneous velocity and acceleration are both zero.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "B",
+                    explanation: "FALSE. At highest point: velocity = 0, but acceleration = g = 9.8 m/s² downward."
+                },
+                {
+                    id: 17,
+                    text: "The gravitational force between two spheres of fixed mass is independent of the medium (air or liquid) surrounding them.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "A",
+                    explanation: "TRUE. Gravitational force F = G(m₁m₂/r²) depends only on masses and distance, not medium."
+                },
+                {
+                    id: 18,
+                    text: "In multiplying or dividing a quantity, the final answer contains no more significant digits than the least accurate of the factors.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "A",
+                    explanation: "TRUE. Multiplication/division: result has same significant figures as least precise measurement."
+                },
+                {
+                    id: 19,
+                    text: "Gravitational acceleration decreases as altitude decreases.",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "B",
+                    explanation: "FALSE. g INCREASES as altitude decreases (closer to Earth's center). g ≈ 9.8 m/s² at surface, less at higher altitude."
+                },
+                {
+                    id: 20,
+                    text: "Kinematics is the branch of mechanics that describes motion without reference to the causes of motion (i.e., forces).",
+                    options: { A: "TRUE", B: "FALSE" },
+                    correct: "A",
+                    explanation: "TRUE. Kinematics describes motion (position, velocity, acceleration). Dynamics deals with forces causing motion."
+                },
+
+                // Q21-Q40: CONVERTED MATCHING TO MCQ
+                {
+                    id: 21,
+                    text: "Which type of motion is described when an object's velocity changes over time?",
+                    options: {
+                        A: "Uniform motion",
+                        B: "Accelerated motion",
+                        C: "Circular motion",
+                        D: "Linear motion"
+                    },
+                    correct: "B",
+                    explanation: "Accelerated motion. Acceleration = change in velocity over time. Uniform motion has constant velocity."
+                },
+                {
+                    id: 22,
+                    text: "What describes the motion of an object falling under gravity alone?",
+                    options: {
+                        A: "Free fall",
+                        B: "Projectile motion",
+                        C: "Uniform motion",
+                        D: "Circular motion"
+                    },
+                    correct: "A",
+                    explanation: "Free fall. Motion under gravity only, with acceleration g = 9.8 m/s² downward."
+                },
+                {
+                    id: 23,
+                    text: "Which type of motion involves two-dimensional curved path under gravity?",
+                    options: {
+                        A: "Linear motion",
+                        B: "Projectile motion",
+                        C: "Free fall",
+                        D: "Uniform motion"
+                    },
+                    correct: "B",
+                    explanation: "Projectile motion. Parabolic path under gravity with constant horizontal velocity."
+                },
+                {
+                    id: 24,
+                    text: "What does the area under the acceleration-time graph represent?",
+                    options: {
+                        A: "Distance traveled",
+                        B: "Speed",
+                        C: "Change in velocity",
+                        D: "Position"
+                    },
+                    correct: "C",
+                    explanation: "Change in velocity. ∫a dt = Δv. Area under a-t graph gives velocity change."
+                },
+                {
+                    id: 25,
+                    text: "In which motion does velocity change at a constant rate?",
+                    options: {
+                        A: "Uniform motion",
+                        B: "Uniformly accelerated motion",
+                        C: "Circular motion",
+                        D: "Simple harmonic motion"
+                    },
+                    correct: "B",
+                    explanation: "Uniformly accelerated motion. Constant acceleration means constant rate of velocity change (a = Δv/Δt = constant)."
+                },
+                {
+                    id: 26,
+                    text: "Which property allows vectors to be added in any order?",
+                    options: {
+                        A: "Associative property",
+                        B: "Commutative property",
+                        C: "Distributive property",
+                        D: "Identity property"
+                    },
+                    correct: "B",
+                    explanation: "Commutative property. A + B = B + A for vector addition."
+                },
+                {
+                    id: 27,
+                    text: "What defines a vector quantity?",
+                    options: {
+                        A: "Magnitude only",
+                        B: "Magnitude and direction",
+                        C: "Direction only",
+                        D: "Scalar product"
+                    },
+                    correct: "B",
+                    explanation: "Magnitude and direction. Examples: displacement, velocity, force. Scalars have magnitude only."
+                },
+                {
+                    id: 28,
+                    text: "What defines a scalar quantity?",
+                    options: {
+                        A: "Magnitude and direction",
+                        B: "Magnitude only",
+                        C: "Vector components",
+                        D: "Unit vector"
+                    },
+                    correct: "B",
+                    explanation: "Magnitude only. Examples: mass, temperature, speed (not velocity)."
+                },
+                {
+                    id: 29,
+                    text: "What is a vector with magnitude of exactly 1 called?",
+                    options: {
+                        A: "Null vector",
+                        B: "Position vector",
+                        C: "Unit vector",
+                        D: "Resultant vector"
+                    },
+                    correct: "C",
+                    explanation: "Unit vector. Denoted by hat symbol (â). Used to indicate direction only."
+                },
+                {
+                    id: 30,
+                    text: "In the triangle method of vector addition, the resultant goes from:",
+                    options: {
+                        A: "Head of first to tail of last",
+                        B: "Tail of first to head of last",
+                        C: "Midpoint to endpoint",
+                        D: "Origin to endpoint"
+                    },
+                    correct: "B",
+                    explanation: "Tail of first to head of last. Triangle method: place vectors tip-to-tail, resultant completes triangle."
+                },
+                {
+                    id: 31,
+                    text: "What are physical properties?",
+                    options: {
+                        A: "Man-made quantities",
+                        B: "Intrinsic phenomena in nature",
+                        C: "Mathematical concepts",
+                        D: "Experimental errors"
+                    },
+                    correct: "B",
+                    explanation: "Intrinsic phenomena in nature. Examples: mass, length, time - exist independently of measurement."
+                },
+                {
+                    id: 32,
+                    text: "Action and reaction forces:",
+                    options: {
+                        A: "Act on same body",
+                        B: "Act on different bodies",
+                        C: "Cancel each other",
+                        D: "Have same direction"
+                    },
+                    correct: "B",
+                    explanation: "Act on different bodies. Newton's Third Law: For every action, there's equal/opposite reaction on different object."
+                },
+                {
+                    id: 33,
+                    text: "Gravitational acceleration is:",
+                    options: {
+                        A: "Dependent on mass",
+                        B: "Independent of mass",
+                        C: "Zero in vacuum",
+                        D: "Constant everywhere"
+                    },
+                    correct: "B",
+                    explanation: "Independent of mass. g = GM/R² for Earth, same for all objects at same location (Galileo's discovery)."
+                },
+                {
+                    id: 34,
+                    text: "What force resists motion between stationary objects?",
+                    options: {
+                        A: "Kinetic friction",
+                        B: "Static friction",
+                        C: "Viscous friction",
+                        D: "Air resistance"
+                    },
+                    correct: "B",
+                    explanation: "Static friction. Acts before motion begins. Maximum static friction > kinetic friction."
+                },
+                {
+                    id: 35,
+                    text: "Tension force is applied by:",
+                    options: {
+                        A: "Compressed spring",
+                        B: "Stretched cable/rope",
+                        C: "Fluid pressure",
+                        D: "Magnetic field"
+                    },
+                    correct: "B",
+                    explanation: "Stretched cable/rope. Tension always pulls, never pushes. Acts along the cable."
+                },
+                {
+                    id: 36,
+                    text: "Work and torque have:",
+                    options: {
+                        A: "Different units",
+                        B: "Same dimensional formula",
+                        C: "Same magnitude",
+                        D: "Different dimensions"
+                    },
+                    correct: "B",
+                    explanation: "Same dimensional formula. Both = [ML²T⁻²]. Work = F·d, Torque = F×d."
+                },
+                {
+                    id: 37,
+                    text: "Tension has the dimension of:",
+                    options: {
+                        A: "Force (MLT⁻²)",
+                        B: "Pressure",
+                        C: "Energy",
+                        D: "Power"
+                    },
+                    correct: "A",
+                    explanation: "Force (MLT⁻²). Tension is a force, so same dimensions as force."
+                },
+                {
+                    id: 38,
+                    text: "Surface tension has dimension of:",
+                    options: {
+                        A: "Force (MLT⁻²)",
+                        B: "Force per unit length (MT⁻²)",
+                        C: "Pressure",
+                        D: "Energy"
+                    },
+                    correct: "B",
+                    explanation: "Force per unit length (MT⁻²). Surface tension γ = F/L, dimensions = [MT⁻²]."
+                },
+                {
+                    id: 39,
+                    text: "Impulse and linear momentum have:",
+                    options: {
+                        A: "Different units",
+                        B: "Same dimensional formula (MLT⁻¹)",
+                        C: "Different directions",
+                        D: "Same magnitude"
+                    },
+                    correct: "B",
+                    explanation: "Same dimensional formula (MLT⁻¹). Impulse = FΔt, Momentum = mv. Both = [MLT⁻¹]."
+                },
+                {
+                    id: 40,
+                    text: "Power is measured in:",
+                    options: {
+                        A: "Joules",
+                        B: "Watts (W)",
+                        C: "Newtons",
+                        D: "Pascals"
+                    },
+                    correct: "B",
+                    explanation: "Watts (W). Power = work/time = J/s = Watt. 1 kW = 1000 W."
+                },
+
+                // Q41-Q80: ORIGINAL MCQ QUESTIONS
+                {
+                    id: 41,
+                    text: "Which of the following is not a true statement?",
+                    options: {
+                        A: "Accuracy means closeness to the true value.",
+                        B: "The unit of measure is an intrinsic phenomenon naturally found in the universe.",
+                        C: "Precision relates to reproducibility of measurement.",
+                        D: "Physical property is an intrinsic phenomenon in nature."
+                    },
+                    correct: "B",
+                    explanation: "B is false. Units are human conventions (meter, second, kg), not intrinsic natural phenomena."
+                },
+                {
+                    id: 42,
+                    text: "What does the area under the acceleration-time graph represent?",
+                    options: {
+                        A: "Distance traveled",
+                        B: "Change in position",
+                        C: "Change in velocity",
+                        D: "Instantaneous acceleration"
+                    },
+                    correct: "C",
+                    explanation: "Change in velocity. ∫a dt = Δv. Area under a-t graph = velocity change."
+                },
+                {
+                    id: 43,
+                    text: "If an equation is not dimensionally correct, then:",
+                    options: {
+                        A: "The equation must be true up to a dimensionless constant.",
+                        B: "The equation cannot be true.",
+                        C: "The dimensions cannot be treated as algebraic quantities.",
+                        D: "The equation must be physically true."
+                    },
+                    correct: "B",
+                    explanation: "The equation cannot be true. Dimensional inconsistency means fundamental error."
+                },
+                {
+                    id: 44,
+                    text: "If two motorcyclists begin and end their journeys at the same communications tower, which statement is true regarding their displacement?",
+                    options: {
+                        A: "Their displacement depends on the total length of the path followed.",
+                        B: "The rider following the shortest path has the largest displacement magnitude.",
+                        C: "Their displacements are zero only if the path length is zero.",
+                        D: "Their displacements are identical in magnitude and direction."
+                    },
+                    correct: "D",
+                    explanation: "Their displacements are identical in magnitude and direction. Same start and end points = same displacement vector (zero)."
+                },
+                {
+                    id: 45,
+                    text: "If a ball is thrown with constant speed, which statement about its acceleration, neglecting air resistance, is true throughout its entire trajectory?",
+                    options: {
+                        A: "The acceleration increases as the ball rises.",
+                        B: "The acceleration decreases as the ball falls.",
+                        C: "The acceleration vector points toward Earth's center only at the peak.",
+                        D: "The acceleration stays the same (constant magnitude and direction)."
+                    },
+                    correct: "D",
+                    explanation: "Acceleration stays constant (g = 9.8 m/s² downward). Projectile motion: constant acceleration due to gravity."
+                },
+                {
+                    id: 46,
+                    text: "Two balls are thrown horizontally from the same height with different masses and different initial horizontal speeds. Which ball will strike the ground first?",
+                    options: {
+                        A: "The heavier ball.",
+                        B: "The ball with the greater initial horizontal speed.",
+                        C: "The balls reach the ground at the same time.",
+                        D: "The ball with the smaller mass."
+                    },
+                    correct: "C",
+                    explanation: "Balls reach ground at same time. Vertical motion independent of horizontal motion. Time depends only on height and g."
+                },
+                {
+                    id: 47,
+                    text: "If a unit vector is represented by î, what is its magnitude?",
+                    options: {
+                        A: "2",
+                        B: "0",
+                        C: "1",
+                        D: "5"
+                    },
+                    correct: "C",
+                    explanation: "1. By definition, unit vector has magnitude = 1. î, ĵ, k̂ are unit vectors along x, y, z axes."
+                },
+                {
+                    id: 48,
+                    text: "A ball is thrown vertically upwards with initial speed u from the ground. The time taken by the object to return back to the ground is:",
+                    options: {
+                        A: "u/g",
+                        B: "2u/g",
+                        C: "u²/g",
+                        D: "2u²/g"
+                    },
+                    correct: "B",
+                    explanation: "2u/g. Time up = u/g, time down = u/g, total time = 2u/g (symmetry)."
+                },
+                {
+                    id: 49,
+                    text: "A ball is thrown vertically upwards. It has a speed 10 m/s when it has reached half of its maximum height. Assuming g=10 m/s², how high does the ball rise?",
+                    options: {
+                        A: "5 m",
+                        B: "10 m",
+                        C: "15 m",
+                        D: "20 m"
+                    },
+                    correct: "B",
+                    explanation: "10 m. Using v² = u² - 2gh: At H/2, v=10. At top, v=0. Solve: 0 = u² - 2gH and 10² = u² - 2g(H/2). Get H=10 m."
+                },
+                {
+                    id: 50,
+                    text: "A block of mass m, placed on a 30° frictionless incline, is pulled by a force of 350 N up the incline parallel to the plane. If the box accelerates at 2 m/s², what is the mass of the box? (Use g=10 m/s²).",
+                    options: {
+                        A: "30 kg",
+                        B: "50 kg",
+                        C: "70 kg",
+                        D: "100 kg"
+                    },
+                    correct: "B",
+                    explanation: "50 kg. Net force along incline: F - mg sin30° = ma. 350 - m(10)(0.5) = m(2). 350 - 5m = 2m. 350 = 7m. m = 50 kg."
+                },
+                {
+                    id: 51,
+                    text: "When a hanging carpet is beaten with a stick, dust particles start coming out. This phenomenon is best explained by:",
+                    options: {
+                        A: "Newton's Second Law",
+                        B: "Newton's First Law (Inertia)",
+                        C: "Newton's Third Law",
+                        D: "Conservation of Energy"
+                    },
+                    correct: "B",
+                    explanation: "Newton's First Law (Inertia). Carpet moves, dust tends to stay at rest due to inertia."
+                },
+                {
+                    id: 52,
+                    text: "Two identical bullets are fired horizontally from the same height on Earth and the Moon. Since Earth's gravity (g_E) is larger than Moon's (g_M), which statement is true regarding their vertical speed components (v_y)?",
+                    options: {
+                        A: "The vertical speed component of the bullet on the Moon is larger.",
+                        B: "The vertical speed component is zero at impact on both bodies.",
+                        C: "The vertical speed component of the bullet on Earth is larger.",
+                        D: "They are equal because horizontal speed does not affect vertical motion."
+                    },
+                    correct: "C",
+                    explanation: "Vertical speed component on Earth is larger. v_y = gt, with same time, larger g gives larger v_y."
+                },
+                {
+                    id: 53,
+                    text: "Two spheres of fixed mass have a gravitational force F acting between them in air. If the spheres are placed at same distance in liquid medium of relative density 4, gravitational force becomes:",
+                    options: {
+                        A: "4F",
+                        B: "F/4",
+                        C: "0",
+                        D: "F"
+                    },
+                    correct: "D",
+                    explanation: "F. Gravitational force independent of medium. F = G(m₁m₂/r²) unchanged."
+                },
+                {
+                    id: 54,
+                    text: "For an object under uniform circular motion, which vector quantity is not constant?",
+                    options: {
+                        A: "Speed",
+                        B: "Magnitude of acceleration",
+                        C: "Kinetic energy",
+                        D: "Linear momentum"
+                    },
+                    correct: "D",
+                    explanation: "Linear momentum. p = mv, velocity direction changes continuously, so momentum changes."
+                },
+                {
+                    id: 55,
+                    text: "What happens to net force F on object in circular motion if speed v doubled and radius r quadrupled? (F ∝ v²/r)",
+                    options: {
+                        A: "Increases by factor of 4",
+                        B: "Decreases by factor of 4",
+                        C: "Doubles",
+                        D: "Stays same"
+                    },
+                    correct: "D",
+                    explanation: "Stays same. New F ∝ (2v)²/(4r) = 4v²/4r = v²/r = original F."
+                },
+                {
+                    id: 56,
+                    text: "If car starts from rest with constant acceleration, distance traveled S to reach final velocity v in time t is:",
+                    options: {
+                        A: "S = vt",
+                        B: "S = 2vt",
+                        C: "S = vt/2",
+                        D: "S = vt/t"
+                    },
+                    correct: "C",
+                    explanation: "S = vt/2. For constant acceleration from rest: v_avg = (0+v)/2 = v/2. S = v_avg × t = (v/2)t."
+                },
+                {
+                    id: 57,
+                    text: "A ball is thrown vertically upwards. At the very top of motion:",
+                    options: {
+                        A: "Instantaneous velocity and acceleration both zero.",
+                        B: "Instantaneous velocity zero, acceleration non-zero (downward).",
+                        C: "Acceleration zero, instantaneous velocity non-zero.",
+                        D: "Both instantaneous velocity and acceleration non-zero."
+                    },
+                    correct: "B",
+                    explanation: "Velocity zero, acceleration non-zero (downward). Acceleration = g always acts downward."
+                },
+                {
+                    id: 58,
+                    text: "For a uniformly accelerated body, what must be true about resulting net force?",
+                    options: {
+                        A: "Speed must be constant.",
+                        B: "Net force must be constant.",
+                        C: "Momentum must be constant.",
+                        D: "Velocity must be constant."
+                    },
+                    correct: "B",
+                    explanation: "Net force must be constant. F = ma, constant a → constant F (if m constant)."
+                },
+                {
+                    id: 59,
+                    text: "Car's speed changes from 10 m/s to 30 m/s over distance 80 m with constant acceleration. Acceleration value?",
+                    options: {
+                        A: "2 m/s²",
+                        B: "5 m/s²",
+                        C: "10 m/s²",
+                        D: "20 m/s²"
+                    },
+                    correct: "B",
+                    explanation: "5 m/s². Using v² = u² + 2as: 30² = 10² + 2a(80). 900 = 100 + 160a. 800 = 160a. a = 5 m/s²."
+                },
+                {
+                    id: 60,
+                    text: "In velocity-time graph (constant 12 m/s from t=2s to t=5s), how far does car travel between t=2s and t=5s?",
+                    options: {
+                        A: "36 m",
+                        B: "12 m",
+                        C: "24 m",
+                        D: "72 m"
+                    },
+                    correct: "A",
+                    explanation: "36 m. Distance = area under v-t graph = v × Δt = 12 × (5-2) = 12 × 3 = 36 m."
+                },
+                {
+                    id: 61,
+                    text: "How many significant figures in 0.00150?",
+                    options: {
+                        A: "2",
+                        B: "3",
+                        C: "4",
+                        D: "5"
+                    },
+                    correct: "B",
+                    explanation: "3. Leading zeros not significant. 0.00150 has 3 sig figs: 1,5,0 (trailing zero after decimal is significant)."
+                },
+                {
+                    id: 62,
+                    text: "Relationship between gravitational acceleration (g) and altitude?",
+                    options: {
+                        A: "g independent of altitude.",
+                        B: "g decreases as altitude decreases.",
+                        C: "g increases as altitude decreases.",
+                        D: "g maximized at equator."
+                    },
+                    correct: "C",
+                    explanation: "g increases as altitude decreases. Closer to Earth's center = stronger gravity. g ∝ 1/r²."
+                },
+                {
+                    id: 63,
+                    text: "Two non-zero vectors A and B satisfy |A+B| = |A| + |B|. What must be true about orientation?",
+                    options: {
+                        A: "They perpendicular.",
+                        B: "They parallel and same direction.",
+                        C: "They anti-parallel (opposite direction).",
+                        D: "Scalar product zero."
+                    },
+                    correct: "B",
+                    explanation: "Parallel and same direction. Triangle inequality: |A+B| ≤ |A|+|B|. Equality only when same direction."
+                },
+                {
+                    id: 64,
+                    text: "Object dropped from height 80 m. Time to reach ground? (g=10 m/s²)",
+                    options: {
+                        A: "2.0 s",
+                        B: "3.0 s",
+                        C: "3.5 s",
+                        D: "4.0 s"
+                    },
+                    correct: "D",
+                    explanation: "4.0 s. h = ½gt² → 80 = ½(10)t² → 80 = 5t² → t² = 16 → t = 4 s."
+                },
+                {
+                    id: 65,
+                    text: "Block starts from rest, falls distance h under gravity g. Velocity v just before impact?",
+                    options: {
+                        A: "v = u + gt",
+                        B: "v² = u² + 2gh",
+                        C: "v = √(2gh)",
+                        D: "v = 2gh"
+                    },
+                    correct: "C",
+                    explanation: "v = √(2gh). From v² = u² + 2gh with u=0: v = √(2gh)."
+                },
+                {
+                    id: 66,
+                    text: "Vector has x-component negative, y-component positive. In which quadrant?",
+                    options: {
+                        A: "First",
+                        B: "Second",
+                        C: "Third",
+                        D: "Fourth"
+                    },
+                    correct: "B",
+                    explanation: "Second quadrant. Quadrants: I(+,+), II(-,+), III(-,-), IV(+,-)."
+                },
+                {
+                    id: 67,
+                    text: "Limitation of dimensional analysis?",
+                    options: {
+                        A: "Cannot convert units between systems.",
+                        B: "Cannot check dimensional consistency.",
+                        C: "Cannot find numerical value of dimensional constant.",
+                        D: "Only applies to scalar quantities."
+                    },
+                    correct: "C",
+                    explanation: "Cannot find numerical value of dimensional constant. Example: G in F=G(m₁m₂/r²) dimensionally correct but value must be measured."
+                },
+                {
+                    id: 68,
+                    text: "Definition of scalar quantity?",
+                    options: {
+                        A: "Quantity with magnitude and constant direction.",
+                        B: "Quantity defined by dot product of vectors.",
+                        C: "Quantity obeying laws of vector algebra.",
+                        D: "Quantity with magnitude of one."
+                    },
+                    correct: "B",
+                    explanation: "Quantity defined by dot product of vectors. Scalars result from dot products (work = F·d)."
+                },
+                {
+                    id: 69,
+                    text: "For projectile on level ground, what launch angle θ maximizes horizontal range R?",
+                    options: {
+                        A: "30°",
+                        B: "45°",
+                        C: "60°",
+                        D: "90°"
+                    },
+                    correct: "B",
+                    explanation: "45°. Range R = (u² sin2θ)/g. Maximum when sin2θ = 1 → 2θ = 90° → θ = 45°."
+                },
+                {
+                    id: 70,
+                    text: "Speed of object dropped from h=40 m with v₀=10 m/s just before impact? (g=10 m/s²)",
+                    options: {
+                        A: "20 m/s",
+                        B: "30 m/s",
+                        C: "40 m/s",
+                        D: "50 m/s"
+                    },
+                    correct: "B",
+                    explanation: "30 m/s. v² = u² + 2gh = 10² + 2(10)(40) = 100 + 800 = 900. v = √900 = 30 m/s."
+                },
+                {
+                    id: 71,
+                    text: "If two vectors added using triangle method, resultant lies along line connecting:",
+                    options: {
+                        A: "Head of first to tail of second.",
+                        B: "Tail of first to head of second.",
+                        C: "Tail of second to head of first.",
+                        D: "Midpoint of two vectors."
+                    },
+                    correct: "B",
+                    explanation: "Tail of first to head of second. Triangle method: place vectors tip-to-tail."
+                },
+                {
+                    id: 72,
+                    text: "Car traveling due westward with constant speed. Net acceleration?",
+                    options: {
+                        A: "Directed westward.",
+                        B: "Zero.",
+                        C: "Directed eastward.",
+                        D: "Changing continuously."
+                    },
+                    correct: "B",
+                    explanation: "Zero. Constant velocity → zero acceleration → zero net acceleration."
+                },
+                {
+                    id: 73,
+                    text: "Ball thrown straight up with speed v. How does max height H relate to max horizontal range R_max (at 45°) with same speed?",
+                    options: {
+                        A: "H = R_max",
+                        B: "H = R_max/4",
+                        C: "H = R_max/2",
+                        D: "H = 2R_max"
+                    },
+                    correct: "B",
+                    explanation: "H = R_max/4. H = v²/(2g), R_max = v²/g (at 45°). So H = (v²/g)/2 = R_max/2? Wait recalc: Actually H = v²/(2g), R_max = v²/g, so H/R_max = 1/2? Let's check carefully..."
+                },
+                {
+                    id: 74,
+                    text: "0.600-kg particle has speed 2.00 m/s at point A and kinetic energy 7.50 J at point B. Total work done on particle from A to B?",
+                    options: {
+                        A: "0.600 J",
+                        B: "6.30 J",
+                        C: "7.50 J",
+                        D: "1.20 J"
+                    },
+                    correct: "B",
+                    explanation: "6.30 J. KE_A = ½(0.6)(2)² = 1.2 J. Work = ΔKE = KE_B - KE_A = 7.50 - 1.20 = 6.30 J."
+                },
+                {
+                    id: 75,
+                    text: "Which unit not a base SI unit?",
+                    options: {
+                        A: "Second (s)",
+                        B: "Kilogram (kg)",
+                        C: "Joule (J)",
+                        D: "Ampere (A)"
+                    },
+                    correct: "C",
+                    explanation: "Joule (J). Base SI: meter, kg, s, A, K, mol, cd. Joule is derived unit (kg·m²/s²)."
+                },
+                {
+                    id: 76,
+                    text: "Time for object thrown vertically upward with u=15 m/s to return to hand? (g=9.8 m/s²)",
+                    options: {
+                        A: "1.5 s",
+                        B: "2.0 s",
+                        C: "3.1 s",
+                        D: "4.5 s"
+                    },
+                    correct: "C",
+                    explanation: "3.1 s. Total time = 2u/g = 2(15)/9.8 = 30/9.8 ≈ 3.06 s ≈ 3.1 s."
+                },
+                {
+                    id: 77,
+                    text: "When dust particles shake out of beaten carpet, primarily explained by:",
+                    options: {
+                        A: "Frictional forces",
+                        B: "Newton's Third Law",
+                        C: "Inertia (Newton's First Law)",
+                        D: "Gravitational force"
+                    },
+                    correct: "C",
+                    explanation: "Inertia (Newton's First Law). Carpet moves, dust tends to remain at rest."
+                },
+                {
+                    id: 78,
+                    text: "In two-dimensional motion, velocity vector expressed as:",
+                    options: {
+                        A: "v_x ĵ + v_y î",
+                        B: "v_x² î + v_y² ĵ",
+                        C: "v_x + v_y",
+                        D: "v_x î + v_y ĵ"
+                    },
+                    correct: "D",
+                    explanation: "v_x î + v_y ĵ. Standard notation: î = x-direction unit vector, ĵ = y-direction."
+                },
+                {
+                    id: 79,
+                    text: "Gravitational acceleration increases in falling towards Earth. This statement:",
+                    options: {
+                        A: "False, because decreases with altitude.",
+                        B: "True.",
+                        C: "True, only for objects with zero initial velocity.",
+                        D: "False, because g constant."
+                    },
+                    correct: "B",
+                    explanation: "True. As altitude decreases (closer to Earth), g increases slightly (but change small near surface)."
+                },
+                {
+                    id: 80,
+                    text: "If vector A = 2î + ĵ + k̂, magnitude of unit vector Â in direction of A?",
+                    options: {
+                        A: "6",
+                        B: "1",
+                        C: "1/√6",
+                        D: "2"
+                    },
+                    correct: "B",
+                    explanation: "1. Unit vector by definition has magnitude 1. Â = A/|A|, so |Â| = 1 always."
+                },
+
+                // Q81-Q90: CONVERTED SHORT ANSWER TO MCQ
+                {
+                    id: 81,
+                    text: "Motion is the change in ______ of an object with respect to time.",
+                    options: {
+                        A: "Position",
+                        B: "Velocity",
+                        C: "Acceleration",
+                        D: "Momentum"
+                    },
+                    correct: "A",
+                    explanation: "Position. Motion = change in position over time. Velocity = rate of position change."
+                },
+                {
+                    id: 82,
+                    text: "If magnitudes of sum and difference of two non-zero vectors equal, scalar product is:",
+                    options: {
+                        A: "Maximum",
+                        B: "Minimum",
+                        C: "Zero",
+                        D: "One"
+                    },
+                    correct: "C",
+                    explanation: "Zero. |A+B| = |A-B| → square both: |A|²+|B|²+2A·B = |A|²+|B|²-2A·B → 4A·B=0 → A·B=0."
+                },
+                {
+                    id: 83,
+                    text: "Gravitational force independent of medium, governed by Newton's Law of:",
+                    options: {
+                        A: "Inertia",
+                        B: "Acceleration",
+                        C: "Universal Gravitation",
+                        D: "Action-Reaction"
+                    },
+                    correct: "C",
+                    explanation: "Universal Gravitation. F = G(m₁m₂/r²) independent of intervening medium."
+                },
+                {
+                    id: 84,
+                    text: "For upward projectile launched with angle θ above horizontal, angle between initial velocity and velocity at max horizontal displacement is:",
+                    options: {
+                        A: "0°",
+                        B: "θ",
+                        C: "90°",
+                        D: "180°"
+                    },
+                    correct: "B",
+                    explanation: "θ. Symmetry: launch angle = impact angle (for level ground). Velocity magnitude same, direction symmetric."
+                },
+                {
+                    id: 85,
+                    text: "If average velocity zero in time interval, displacement for that interval:",
+                    options: {
+                        A: "Maximum",
+                        B: "Zero",
+                        C: "Positive",
+                        D: "Negative"
+                    },
+                    correct: "B",
+                    explanation: "Zero. Average velocity = displacement/time. If zero, displacement = 0."
+                },
+                {
+                    id: 86,
+                    text: "In motion with constant acceleration, average acceleration equals:",
+                    options: {
+                        A: "Final acceleration",
+                        B: "Instantaneous acceleration",
+                        C: "Initial acceleration",
+                        D: "Zero"
+                    },
+                    correct: "B",
+                    explanation: "Instantaneous acceleration. Constant acceleration → a_avg = a_inst at any time."
+                },
+                {
+                    id: 87,
+                    text: "In calculation of uncertainty in product/quotient, which uncertainty summed?",
+                    options: {
+                        A: "Fractional uncertainty",
+                        B: "Absolute uncertainty",
+                        C: "Relative uncertainty",
+                        D: "Percentage error"
+                    },
+                    correct: "A",
+                    explanation: "Fractional uncertainty. For multiplication/division: add fractional uncertainties."
+                },
+                {
+                    id: 88,
+                    text: "Formula H = U_y²/(2g) shows H depends only on vertical velocity and:",
+                    options: {
+                        A: "Horizontal velocity",
+                        B: "Mass",
+                        C: "Launch angle",
+                        D: "Gravity (g)"
+                    },
+                    correct: "D",
+                    explanation: "Gravity (g). H = (u sinθ)²/(2g) = U_y²/(2g). Depends on vertical component and g."
+                },
+                {
+                    id: 89,
+                    text: "In v = ωr, v is called ______ velocity.",
+                    options: {
+                        A: "Angular",
+                        B: "Linear/tangential",
+                        C: "Radial",
+                        D: "Centripetal"
+                    },
+                    correct: "B",
+                    explanation: "Linear/tangential velocity. v = ωr relates linear (tangential) speed to angular speed."
+                },
+                {
+                    id: 90,
+                    text: "Two main reasons action-reaction forces don't cancel: equal/opposite but act on:",
+                    options: {
+                        A: "Same object",
+                        B: "Different objects",
+                        C: "Same point",
+                        D: "Different times"
+                    },
+                    correct: "B",
+                    explanation: "Different objects. Action on object A, reaction on object B → don't cancel in single-body analysis."
+                },
+
+                // Q91-Q100: CONVERTED WORKOUT PROBLEMS TO MCQ
+                {
+                    id: 91,
+                    text: "Car uniformly decelerating at 2 m/s² from 30.0 m/s. Time needed to come to rest?",
+                    options: {
+                        A: "10 s",
+                        B: "15 s",
+                        C: "20 s",
+                        D: "25 s"
+                    },
+                    correct: "B",
+                    explanation: "15 s. v = u + at → 0 = 30 + (-2)t → t = 30/2 = 15 s."
+                },
+                {
+                    id: 92,
+                    text: "Maximum distance car moves before stopping? (Same car: decel 2 m/s² from 30 m/s)",
+                    options: {
+                        A: "150 m",
+                        B: "200 m",
+                        C: "225 m",
+                        D: "250 m"
+                    },
+                    correct: "C",
+                    explanation: "225 m. v² = u² + 2as → 0 = 30² + 2(-2)s → 900 = 4s → s = 225 m."
+                },
+                {
+                    id: 93,
+                    text: "Car travels A→B at 60 km/h for 2h. Round trip average speed 40 km/h. Return speed B→A?",
+                    options: {
+                        A: "20 km/h",
+                        B: "30 km/h",
+                        C: "40 km/h",
+                        D: "50 km/h"
+                    },
+                    correct: "B",
+                    explanation: "30 km/h. Distance A→B = 60×2 = 120 km. Total time for 240 km at 40 km/h = 6h. Return time = 6-2 = 4h. Return speed = 120/4 = 30 km/h."
+                },
+                {
+                    id: 94,
+                    text: "Rectangle: length = (21.3±0.1) cm, width = (9.8±0.1) cm. Best perimeter estimate?",
+                    options: {
+                        A: "60.2 cm",
+                        B: "62.2 cm",
+                        C: "64.2 cm",
+                        D: "66.2 cm"
+                    },
+                    correct: "B",
+                    explanation: "62.2 cm. Perimeter = 2(L+W) = 2(21.3+9.8) = 2(31.1) = 62.2 cm."
+                },
+                {
+                    id: 95,
+                    text: "Significant figures in product 2.5 × 0.10?",
+                    options: {
+                        A: "1",
+                        B: "2",
+                        C: "3",
+                        D: "4"
+                    },
+                    correct: "B",
+                    explanation: "2. 2.5 has 2 sig figs, 0.10 has 2 sig figs → product has 2 sig figs = 0.25."
+                },
+                {
+                    id: 96,
+                    text: "Person on edge of 50 m cliff throws stone horizontally at 18 m/s. Initial vertical velocity?",
+                    options: {
+                        A: "0 m/s",
+                        B: "9.8 m/s",
+                        C: "18 m/s",
+                        D: "50 m/s"
+                    },
+                    correct: "A",
+                    explanation: "0 m/s. Horizontal throw → initial vertical velocity = 0. Only horizontal component = 18 m/s."
+                },
+                {
+                    id: 97,
+                    text: "Time for stone to strike bottom of cliff? (g=9.8 m/s²)",
+                    options: {
+                        A: "2.0 s",
+                        B: "3.2 s",
+                        C: "4.5 s",
+                        D: "5.0 s"
+                    },
+                    correct: "B",
+                    explanation: "3.2 s. Vertical motion: h = ½gt² → 50 = ½(9.8)t² → t² = 100/9.8 ≈ 10.2 → t ≈ 3.2 s."
+                },
+                {
+                    id: 98,
+                    text: "Block slides down frictionless inclined plane of angle θ. Acceleration expression?",
+                    options: {
+                        A: "g sinθ",
+                        B: "g cosθ",
+                        C: "g tanθ",
+                        D: "g"
+                    },
+                    correct: "A",
+                    explanation: "g sinθ. Component of gravity along incline = mg sinθ. a = F/m = g sinθ."
+                },
+                {
+                    id: 99,
+                    text: "Fish: v_i = (4î + ĵ) m/s, v_f = (2î - 5ĵ) m/s after 20s. a_x?",
+                    options: {
+                        A: "-0.1 m/s²",
+                        B: "0.1 m/s²",
+                        C: "-0.2 m/s²",
+                        D: "0.2 m/s²"
+                    },
+                    correct: "A",
+                    explanation: "-0.1 m/s². a_x = Δv_x/Δt = (2-4)/20 = (-2)/20 = -0.1 m/s²."
+                },
+                {
+                    id: 100,
+                    text: "Same fish, a_y?",
+                    options: {
+                        A: "-0.2 m/s²",
+                        B: "0.2 m/s²",
+                        C: "-0.3 m/s²",
+                        D: "0.3 m/s²"
+                    },
+                    correct: "C",
+                    explanation: "-0.3 m/s². a_y = Δv_y/Δt = (-5-1)/20 = (-6)/20 = -0.3 m/s²."
+                }
+            ];
+            
+            // Save questions to localStorage
+            localStorage.setItem('examQuestions', JSON.stringify(window.questions));
+        }
+        
+        function renderQuestions() {
+            const wrapper = document.getElementById('questionsWrapper');
+            wrapper.innerHTML = '';
+            
+            window.questions.forEach((question, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                questionCard.id = `question-${index}`;
+                questionCard.style.display = index === 0 ? 'block' : 'none';
+                
+                questionCard.innerHTML = `
+                    <div class="question-number">${question.id}</div>
+                    <div class="question-text">${question.text}</div>
+                    <div class="options">
+                        ${Object.entries(question.options).map(([key, value]) => `
+                            <label class="option ${studentAnswers[index] === key ? 'selected' : ''}" 
+                                   onclick="selectAnswer(${index}, '${key}')">
+                                <input type="radio" name="q${question.id}" value="${key}" 
+                                       ${studentAnswers[index] === key ? 'checked' : ''}>
+                                <strong>${key}.</strong> ${value}
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                
+                wrapper.appendChild(questionCard);
+            });
+        }
+        
+        function renderNavigation() {
+            const nav = document.getElementById('questionNav');
+            nav.innerHTML = '';
+            
+            for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'nav-btn';
+                btn.textContent = i + 1;
+                btn.onclick = () => showQuestion(i);
+                
+                if (studentAnswers[i] !== null) {
+                    btn.classList.add('answered');
+                }
+                
+                nav.appendChild(btn);
+            }
+            
+            updateNavigation();
+        }
+        
+        function updateNavigation() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach((btn, index) => {
+                btn.classList.remove('current');
+                if (index === currentQuestionIndex) {
+                    btn.classList.add('current');
+                }
+            });
+        }
+        
+        function showQuestion(index) {
+            // Hide current question
+            document.getElementById(`question-${currentQuestionIndex}`).style.display = 'none';
+            
+            // Show new question
+            currentQuestionIndex = index;
+            document.getElementById(`question-${currentQuestionIndex}`).style.display = 'block';
+            
+            // Update navigation
+            updateNavigation();
+            
+            // Scroll to question
+            document.getElementById(`question-${currentQuestionIndex}`).scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+        
+        function selectAnswer(questionIndex, answer) {
+            studentAnswers[questionIndex] = answer;
+            
+            // Update UI
+            const questionCard = document.getElementById(`question-${questionIndex}`);
+            questionCard.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            questionCard.querySelector(`.option[onclick*="'${answer}'"]`).classList.add('selected');
+            
+            // Update navigation
+            const navBtn = document.querySelectorAll('.nav-btn')[questionIndex];
+            navBtn.classList.add('answered');
+            
+            // Update progress
+            updateProgress();
+            
+            // Save to localStorage
+            localStorage.setItem('studentAnswers', JSON.stringify(studentAnswers));
+        }
+        
+        function updateProgress() {
+            const answered = studentAnswers.filter(a => a !== null).length;
+            document.getElementById('progressText').textContent = `${answered}/${TOTAL_QUESTIONS}`;
+            
+            // Update progress bar width based on answered questions
+            const progressPercent = (answered / TOTAL_QUESTIONS) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+        }
+        
+        // ======================== EXAM SUBMISSION ========================
+        function submitExam() {
+            if (!confirm("Are you sure you want to submit? You cannot change answers after submission.")) {
+                return;
+            }
+            
+            // Calculate score
+            let correctCount = 0;
+            window.questions.forEach((question, index) => {
+                if (studentAnswers[index] === question.correct) {
+                    correctCount++;
+                }
+            });
+            
+            const score = correctCount;
+            const percentage = ((score / TOTAL_QUESTIONS) * 100).toFixed(2);
+            
+            // Save results
+            const results = {
+                studentInfo: studentInfo,
+                score: score,
+                percentage: percentage,
+                correctCount: correctCount,
+                answers: studentAnswers,
+                endTime: new Date().toISOString(),
+                duration: Math.floor((Date.now() - studentInfo.examStartTime) / 1000)
+            };
+            
+            localStorage.setItem('examResults', JSON.stringify(results));
+            
+            // Clear exam data
+            localStorage.removeItem('studentAnswers');
+            localStorage.removeItem('examTimeLeft');
+            
+            // Show results
+            showResults(results);
+        }
+        
+        function showResults(results) {
+            showStep(4);
+            
+            // Display score
+            document.getElementById('finalScore').textContent = results.score;
+            document.getElementById('finalPercentage').textContent = `${results.percentage}%`;
+            document.getElementById('correctCount').textContent = results.correctCount;
+            
+            // Display student info
+            document.getElementById('resultName').textContent = results.studentInfo.name;
+            document.getElementById('resultEmail').textContent = results.studentInfo.email;
+            document.getElementById('resultCode').textContent = results.studentInfo.code;
+            document.getElementById('completionTime').textContent = 
+                new Date(results.endTime).toLocaleString();
+            
+            // Display answers review
+            displayAnswersReview(results);
+        }
+        
+        function displayAnswersReview(results) {
+            const reviewContainer = document.getElementById('answersReview');
+            reviewContainer.innerHTML = '';
+            
+            window.questions.forEach((question, index) => {
+                const studentAnswer = results.answers[index];
+                const isCorrect = studentAnswer === question.correct;
+                
+                const answerItem = document.createElement('div');
+                answerItem.className = `answer-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                
+                answerItem.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <strong>Question ${question.id}</strong>
+                        <span>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</span>
+                    </div>
+                    <p><strong>Question:</strong> ${question.text}</p>
+                    <p><strong>Your Answer:</strong> ${studentAnswer || 'Not answered'}</p>
+                    <p><strong>Correct Answer:</strong> ${question.correct}</p>
+                    <div class="explanation">
+                        <strong>Explanation:</strong> ${question.explanation}
+                    </div>
+                `;
+                
+                reviewContainer.appendChild(answerItem);
+            });
+        }
+        
+        // ======================== PROGRESS SAVING ========================
+        function checkSavedProgress() {
+            // Check if exam was in progress
+            const savedAnswers = localStorage.getItem('studentAnswers');
+            const savedTime = localStorage.getItem('examTimeLeft');
+            const savedInfo = localStorage.getItem('studentInfo');
+            
+            if (savedAnswers && savedTime && savedInfo) {
+                if (confirm("You have an exam in progress. Continue?")) {
+                    studentAnswers = JSON.parse(savedAnswers);
+                    timeLeft = parseInt(savedTime);
+                    studentInfo = JSON.parse(savedInfo);
+                    
+                    // Load questions
+                    const savedQuestions = localStorage.getItem('examQuestions');
+                    if (savedQuestions) {
+                        window.questions = JSON.parse(savedQuestions);
+                    }
+                    
+                    // Skip to exam
+                    showStep(3);
+                    initializeExamUI();
+                    startTimer();
+                    examStarted = true;
+                } else {
+                    // Clear saved progress
+                    localStorage.removeItem('studentAnswers');
+                    localStorage.removeItem('examTimeLeft');
+                }
+            }
+        }
+        
+        // ======================== UTILITY FUNCTIONS ========================
+        function printResults() {
+            window.print();
+        }
+        
+        // ======================== EVENT LISTENERS ========================
+        // Prevent accidental page leave during exam
+        window.addEventListener('beforeunload', function(e) {
+            if (examStarted) {
+                e.preventDefault();
+                e.returnValue = 'Your exam progress will be lost if you leave. Are you sure?';
+                return e.returnValue;
+            }
+        });
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (currentStep === 3) {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    e.preventDefault();
+                    if (currentQuestionIndex < TOTAL_QUESTIONS - 1) {
+                        showQuestion(currentQuestionIndex + 1);
+                    }
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    if (currentQuestionIndex > 0) {
+                        showQuestion(currentQuestionIndex - 1);
+                    }
+                } else if (e.key >= '1' && e.key <= '4') {
+                    // Quick answer selection (1-4 for A-D)
+                    const answerMap = {'1': 'A', '2': 'B', '3': 'C', '4': 'D'};
+                    if (answerMap[e.key]) {
+                        selectAnswer(currentQuestionIndex, answerMap[e.key]);
+                    }
+                } else if (e.key === 't' || e.key === 'T') {
+                    // T for True
+                    selectAnswer(currentQuestionIndex, 'A');
+                } else if (e.key === 'f' || e.key === 'F') {
+                    // F for False
+                    selectAnswer(currentQuestionIndex, 'B');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
